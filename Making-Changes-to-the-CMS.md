@@ -29,19 +29,24 @@ File path: project-portal-theme/blob/main/packages/project-portal-content-netlif
 
 Within the CMS initialization, the "collections" settings holds the list of pages, and within each page are the "fields" for each document, usually in front matter. We will be adding to the fields of the project section:
 
-`{
-            name: "faq",
-            label: "FAQ",
-            widget: "list",
-            required: false,
-            fields: [
-              {
-                name: "title",
-                label: "Question",
-                widget: "string",
-                required: false,
-                hint: "The heading which is shown before the user expands the text block",
-              },`
+```js
+{
+  name: "faq",
+  label: "FAQ",
+  widget: "list",
+  required: false,
+  fields: [
+    {
+      name: "title",
+      label: "Question",
+      widget: "string",
+      required: false,
+      hint: "The heading which is shown before the user expands the text block",
+    },
+  ...]
+}
+
+```
 
 
 
@@ -70,9 +75,11 @@ Currently, the nodes in the GraphiQL interface contain JSON information. You can
 
 Within the fields for 'name: PROJECT_JSON_TYPE,' we will add:
 
-`faq: {
+```js
+faq: {
           type: [TITLE_AND_TEXT_TYPE],
-        },`
+        },
+```
 
 
 ## Add the new fields to the page's query variable
@@ -83,7 +90,7 @@ The previous step should have put the appropriate nodes for your new fields in t
 
 In our case, the query is:
 
-`
+```js
   query ProjectDetailPageQuery($slug: String!) {
     project(slug: { eq: $slug }) {
       question
@@ -145,7 +152,7 @@ In our case, the query is:
       }
     }
   }
-`
+```
 
 ## Add your fields to the page of your choosing
 
@@ -155,18 +162,21 @@ Location: gatsby-theme-project-portal/src/components/
 
 Add your data/fields to the interface for ProjectDetailLayoutProps, making sure to use the same information from the types.js file:
 
-`
+```js
   faq: {
     title: string
     text: string
-  }[]`
+  }[]
+```
 
 We will also add 'faq' to the `export const ProjectDetailLayout` section, and finally, use the field accordingly within the returned HTML content:
 
-`{faq.map(({ title, text }, i) => (
+```js
+{faq.map(({ title, text }, i) => (
                       <Accordion
                         key={"collapsibleList_" + i}
                         title={title}
                         text={text}
                       />
-                    ))}`
+                    ))}
+```
