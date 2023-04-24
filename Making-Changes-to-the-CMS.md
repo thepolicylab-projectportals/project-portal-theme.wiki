@@ -53,7 +53,8 @@ Then, open a **new** terminal and run:
 
 ## Creating test data
 
-Now you can go to the Netlify admin site from the localhost url for the example site and edit one of the existing sample projects or create a new one. Once you add data to your new field(s), the changes should show up in the project json files. 
+Now you can go to the Netlify admin site from the localhost url for the example site and edit one of the existing sample projects or create a new one. Once you add data to your new field(s), the changes should show up in the project json files.
+
 Location: packages/example-site/content/project
 
 ## Define types for Gatsby
@@ -61,7 +62,7 @@ Location: packages/example-site/content/project
 Within the Gatsby theme [types.js utility file](https://github.com/thepolicylab-projectportals/project-portal-theme/blob/main/packages/gatsby-theme-project-portal/utils/types.js), you will need to define the types for each field you will be adding by editing/creating an interface where the data will live. If you create a new interface, remember to add it to the module exports!
 
 For this example, the FAQ section will live within the Project Details section, so we will edit the interface under projectTypeDefs:
-'faq: [${TITLE_AND_TEXT_TYPE}]'
+`faq: [${TITLE_AND_TEXT_TYPE}]`
 
 ## Turn JSON nodes into project nodes
 
@@ -69,20 +70,20 @@ Currently, the nodes in the GraphiQL interface contain JSON information. You can
 
 Within the fields for 'name: PROJECT_JSON_TYPE,' we will add:
 
-'faq: {
+`faq: {
           type: [TITLE_AND_TEXT_TYPE],
-        },'
+        },`
 
 
 ## Add the new fields to the page's query variable
 
 The actual file you edit depends on the page where the data lives. Because the FAQ CMS data is for the project details, we will edit the [project-detail-page.js](https://github.com/thepolicylab-projectportals/project-portal-theme/blob/main/packages/gatsby-theme-project-portal/src/templates/project-detail-page.js) within the theme's templates.
 
-The previous step should have put the appropriate nodes for your new fields in the tree, so let's run 'yarn workspace example-site develop' and go to the graphiQL page, select all the field nodes under the project tree, then add that query back to the project-detail-page.js file.
+The previous step should have put the appropriate nodes for your new fields in the tree, so let's run `yarn workspace example-site develop` and go to the graphiQL page, select all the field nodes under the project tree, then add that query back to the project-detail-page.js file.
 
 In our case, the query is:
 
-'graphql`
+`
   query ProjectDetailPageQuery($slug: String!) {
     project(slug: { eq: $slug }) {
       question
@@ -144,27 +145,28 @@ In our case, the query is:
       }
     }
   }
-`'
+`
 
 ## Add your fields to the page of your choosing
 
 The last step is to use your new fields within the TSX page you need! We will be editing the [ProjectDetail.tsx page](https://github.com/thepolicylab-projectportals/project-portal-theme/blob/main/packages/gatsby-theme-project-portal/src/components/ProjectDetail.tsx) for our example.
+
 Location: gatsby-theme-project-portal/src/components/
 
 Add your data/fields to the interface for ProjectDetailLayoutProps, making sure to use the same information from the types.js file:
 
-'
+`
   faq: {
     title: string
     text: string
-  }[]'
+  }[]`
 
-We will also add 'faq' to the 'export const ProjectDetailLayout' section, and finally, use the field accordingly within the returned HTML content:
+We will also add 'faq' to the `export const ProjectDetailLayout` section, and finally, use the field accordingly within the returned HTML content:
 
-'{faq.map(({ title, text }, i) => (
+`{faq.map(({ title, text }, i) => (
                       <Accordion
                         key={"collapsibleList_" + i}
                         title={title}
                         text={text}
                       />
-                    ))}'
+                    ))}`
