@@ -68,6 +68,7 @@ For this example, the FAQ section will live within the Project Details section, 
 Currently, the nodes in the GraphiQL interface contain JSON information. You can read  [Part 5 of the Gatsby tutorial](https://www.gatsbyjs.com/docs/tutorial/getting-started/part-5/) to read more about this process using source plugins, but all we will need to do is add the fields to the [gatsby-node.js file within content-netlify](https://github.com/thepolicylab-projectportals/project-portal-theme/blob/main/packages/project-portal-content-netlify/gatsby-node.js), using the same information from the types definitions.
 
 Within the fields for 'name: PROJECT_JSON_TYPE,' we will add:
+
 'faq: {
           type: [TITLE_AND_TEXT_TYPE],
         },'
@@ -152,7 +153,7 @@ Location: gatsby-theme-project-portal/src/components/
 
 Add your data/fields to the interface for ProjectDetailLayoutProps, making sure to use the same information from the types.js file:
 
-'// (Optional) FAQ
+'
   faq: {
     title: string
     text: string
