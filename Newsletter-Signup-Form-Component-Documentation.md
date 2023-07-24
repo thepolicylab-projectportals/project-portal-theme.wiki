@@ -22,9 +22,9 @@ First thing admin needs to do is create what's called a **signup form** in mailc
 ![Screen Shot 2023-07-24 at 2 57 03 PM](https://github.com/thepolicylab-projectportals/project-portal-theme/assets/76955330/da0b3e97-a256-473b-9e4f-99b8e75cf02f)
 
 
+## Additional Notes 
 
-1. Typescript component for newsletter signup feature 
-2. Currently, the component shows up at the footer of the webpage - this has been done for the example-site but 
-3. For the actual federal website there has been talk/mention of placing this component in other locations - need to check in with David Yokum and folks at agency to determine this 
-4. The newsletter feature can be found on the git branch entitled `397-mail-chimp-email-feature` 
+1. Currently, the component shows up at the footer of the webpage - this has been done for the example-site but 
+2. For the actual federal website there has been talk/mention of placing this component in other locations - need to check in with David Yokum and folks at agency to determine this 
+3. The newsletter feature can be found on the git branch entitled `397-mail-chimp-email-feature` 
 4. Component is linked to form on MailChimp 
